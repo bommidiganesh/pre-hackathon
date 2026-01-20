@@ -7,7 +7,7 @@ import { analyzeSkillGaps as analyzeSkillGapsFlow, AnalyzeSkillGapsInput } from 
 import { generatePersonalizedRoadmap as generatePersonalizedRoadmapFlow, PersonalizedRoadmapInput } from '@/ai/flows/generate-personalized-roadmap';
 
 const CareerRequirementsOutputSchema = z.object({
-  requirements: z.string().describe('A comma-separated string of skills.'),
+  requirements: z.array(z.string()).describe('A list of skills.'),
 });
 
 // This is a workaround to generate requirements for a career path, as it's a missing piece in the provided flows.
@@ -18,11 +18,11 @@ export async function getCareerRequirements(career: string): Promise<string> {
             name: `getRequirementsFor${career.replace(/[^a-zA-Z0-9]/g, '')}`, // Dynamic name to avoid conflicts
             input: { schema: z.object({ career: z.string() }) },
             output: { schema: CareerRequirementsOutputSchema },
-            prompt: `List the top 15 most important technical and soft skills required for a "{{career}}" role in the STEM field. Return as a comma-separated string. Be concise and specific.`,
+            prompt: `List the top 15 most important technical and soft skills required for a "{{career}}" role in the STEM field. Return them as a list of strings.`,
         });
 
         const { output } = await getRequirementsPrompt({ career });
-        return output!.requirements;
+        return output!.requirements.join(', ');
     } catch (error) {
         console.error(`Error getting career requirements for ${career}:`, error);
         // Fallback with a generic set of skills

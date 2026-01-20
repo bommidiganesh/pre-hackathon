@@ -51,7 +51,12 @@ Skill Gaps:
 - {{{this}}}
 {{/each}}
 
-Based on this information, create a detailed learning roadmap that includes specific resources such as online courses, articles, projects, and communities. The roadmap should be structured in a way that allows the user to systematically bridge their skill gaps and achieve their career goals. Be succinct. Use markdown formatting.
+Based on this information, create a detailed learning roadmap using Markdown format.
+The roadmap should be structured into several sections, with each section starting with a \`## \` heading. For example: \`## 1. Foundational Skills\`.
+Within each section, you can add sub-topics using \`### \` headings.
+For each topic or sub-topic, list specific, actionable learning tasks as a bulleted list. Each task must start with \`* \`.
+Include links to high-quality, relevant resources (like online courses, articles, or hands-on projects) for the tasks using Markdown link syntax \`[Resource Title](URL)\`.
+Be succinct and focus on providing a clear, step-by-step guide.
 `,
 });
 

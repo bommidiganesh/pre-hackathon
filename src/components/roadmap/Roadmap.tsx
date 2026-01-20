@@ -20,7 +20,7 @@ export default function Roadmap({ career, careerName }: RoadmapProps) {
   const { user } = useUser();
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [skillGaps, setSkillGaps] = useState<string>('');
+  const [skillGaps, setSkillGaps] = useState<string[]>([]);
   const [learningRoadmap, setLearningRoadmap] = useState<string>('');
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Roadmap({ career, careerName }: RoadmapProps) {
           });
           setSkillGaps(gapsResult.skillGaps);
           
-          const skillGapsArray = gapsResult.skillGaps.split(',').map(s => s.trim()).filter(Boolean);
+          const skillGapsArray = gapsResult.skillGaps;
 
           const roadmapResult = await generatePersonalizedRoadmap({
             userSkills: user.skills,
@@ -90,7 +90,7 @@ export default function Roadmap({ career, careerName }: RoadmapProps) {
           <CardContent>
              <p className="mb-4 text-muted-foreground">Here are the key areas to focus on to transition into a {careerName} role:</p>
              <div className="flex flex-wrap gap-2">
-                {skillGaps.split(',').map(skill => skill.trim()).filter(Boolean).map((skill, index) => (
+                {skillGaps.map((skill, index) => (
                     <Badge key={index} variant="secondary" className="text-base px-3 py-1">{skill}</Badge>
                 ))}
             </div>

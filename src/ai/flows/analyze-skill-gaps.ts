@@ -21,9 +21,9 @@ export type AnalyzeSkillGapsInput = z.infer<typeof AnalyzeSkillGapsInputSchema>;
 
 const AnalyzeSkillGapsOutputSchema = z.object({
   skillGaps: z
-    .string()
+    .array(z.string())
     .describe(
-      'A comma-separated list of the key skill gaps between the user skills and the career path requirements.'
+      'A list of the key skill gaps between the user skills and the career path requirements.'
     ),
 });
 export type AnalyzeSkillGapsOutput = z.infer<typeof AnalyzeSkillGapsOutputSchema>;
@@ -43,7 +43,7 @@ You will analyze the skill gaps between the user's current skills and the requir
 User's current skills: {{{userSkills}}}
 Career path requirements: {{{careerPathRequirements}}}
 
-Based on this information, provide a comma-separated list of the key skill gaps. Do not provide any other text or explanation, just the comma-separated list.
+Based on this information, provide a list of the key skill gaps.
 `,
 });
 
