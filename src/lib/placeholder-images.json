@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Abstract STEM-related background image",
+      "imageUrl": "https://images.unsplash.com/photo-1768737294098-66057ccb8f9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdGVtJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzY4OTIxNzcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stem abstract"
+    },
+    {
+      "id": "data-scientist",
+      "description": "Iconic image for data scientist career path",
+      "imageUrl": "https://images.unsplash.com/photo-1738082956254-1dd63ad1db71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkYXRhJTIwbmV0d29ya3xlbnwwfHx8fDE3Njg4NTIzODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data network"
+    },
+    {
+      "id": "software-engineer",
+      "description": "Iconic image for software engineer career path",
+      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb2RlJTIwc2NyZWVufGVufDB8fHx8MTc2ODg4Njc0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code screen"
+    },
+    {
+      "id": "research-scientist",
+      "description": "Iconic image for research scientist career path",
+      "imageUrl": "https://images.unsplash.com/photo-1614934273038-8829c68de36c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYWJvcmF0b3J5JTIwc2NpZW5jZXxlbnwwfHx8fDE3Njg4MjIyNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laboratory science"
+    },
+    {
+      "id": "product-manager",
+      "description": "Iconic image for product manager career path",
+      "imageUrl": "https://images.unsplash.com/photo-1699570047113-16fdf623e83e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZWJvYXJkJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3Njg5MjE3NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "whiteboard collaboration"
+    }
+  ]
 }

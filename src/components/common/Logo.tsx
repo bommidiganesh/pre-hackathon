@@ -1,0 +1,11 @@
+import Link from 'next/link';
+import { Rocket } from 'lucide-react';
+
+export default function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-2 text-foreground">
+      <Rocket className="h-6 w-6 text-primary" />
+      <span className="font-headline text-xl font-bold">StemForward</span>
+    </Link>
+  );
+}
