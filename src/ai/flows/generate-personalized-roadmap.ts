@@ -15,9 +15,9 @@ import {z} from 'genkit';
 
 // Define the input schema for the personalized roadmap generation
 const PersonalizedRoadmapInputSchema = z.object({
-  userSkills: z.array(z.string()).describe('A list of the user\'s current skills.'),
+  userSkills: z.array(z.string()).describe("A list of the user's current skills."),
   careerPath: z.string().describe('The desired career path for the user.'),
-  skillGaps: z.array(z.string()).describe('A list of skill gaps between the user\'s current skills and those required for the desired career path.'),
+  skillGaps: z.array(z.string()).describe("A list of skill gaps between the user's current skills and those required for the desired career path."),
 });
 export type PersonalizedRoadmapInput = z.infer<typeof PersonalizedRoadmapInputSchema>;
 
@@ -39,9 +39,17 @@ const personalizedRoadmapPrompt = ai.definePrompt({
   output: {schema: PersonalizedRoadmapOutputSchema},
   prompt: `You are an AI career coach specializing in STEM fields. Your task is to generate a personalized learning roadmap for a user based on their current skills, desired career path, and identified skill gaps.
 
-User's Current Skills: {{#if userSkills}}{{#each userSkills}}- {{{this}}}\n{{/each}}{{else}}None listed{{/if}}
+User's Current Skills:
+{{#each userSkills}}
+- {{{this}}}
+{{/each}}
+
 Desired Career Path: {{{careerPath}}}
-Skill Gaps: {{#if skillGaps}}{{#each skillGaps}}- {{{this}}}\n{{/each}}{{else}}No skill gaps identified{{/if}}
+
+Skill Gaps:
+{{#each skillGaps}}
+- {{{this}}}
+{{/each}}
 
 Based on this information, create a detailed learning roadmap that includes specific resources such as online courses, articles, projects, and communities. The roadmap should be structured in a way that allows the user to systematically bridge their skill gaps and achieve their career goals. Be succinct. Use markdown formatting.
 `,

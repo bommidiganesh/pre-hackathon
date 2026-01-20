@@ -23,7 +23,7 @@ const AnalyzeSkillGapsOutputSchema = z.object({
   skillGaps: z
     .string()
     .describe(
-      'A detailed analysis of the skill gaps between the user skills and the career path requirements.'
+      'A comma-separated list of the key skill gaps between the user skills and the career path requirements.'
     ),
 });
 export type AnalyzeSkillGapsOutput = z.infer<typeof AnalyzeSkillGapsOutputSchema>;
@@ -43,8 +43,8 @@ You will analyze the skill gaps between the user's current skills and the requir
 User's current skills: {{{userSkills}}}
 Career path requirements: {{{careerPathRequirements}}}
 
-Based on this information, provide a detailed analysis of the skill gaps.
-`, // Changed prompt to be more specific
+Based on this information, provide a comma-separated list of the key skill gaps. Do not provide any other text or explanation, just the comma-separated list.
+`,
 });
 
 const analyzeSkillGapsFlow = ai.defineFlow(
